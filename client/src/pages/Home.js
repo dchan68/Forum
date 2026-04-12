@@ -2,15 +2,26 @@ import React from "react";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import ThumbUpAltIcon from "@mui/icons-material/ThumbUpAlt";
 
 function Home() {
   const [listOfPosts, setListOfPosts] = useState([]);
+  const [likedPosts, setLikedPosts] = useState([]);
   let navigate = useNavigate();
 
   useEffect(() => {
-    axios.get("http://localhost:3001/posts").then((response) => {
-      setListOfPosts(response.data);
-    });
+    axios
+      .get("http://localhost:3001/posts", {
+        headers: { accessToken: localStorage.getItem("accessToken") },
+      })
+      .then((response) => {
+        setListOfPosts(response.data.listOfPosts);
+        setLikedPosts(
+          response.data.likedPosts.map((like) => {
+            return like.PostId;
+          }),
+        );
+      });
   }, []);
 
   const likeAPost = (postId) => {
@@ -40,6 +51,15 @@ function Home() {
             }
           }),
         );
+        if (likedPosts.includes(postId)) {
+          setLikedPosts(
+            likedPosts.filter((id) => {
+              return id !== postId;
+            }),
+          );
+        } else {
+          setLikedPosts([...likedPosts, postId]);
+        }
       });
   };
 
@@ -58,9 +78,19 @@ function Home() {
               {post.postText}
             </div>
             <div className="footer">
-              {post.username}{" "}
-              <button onClick={() => likeAPost(post.id)}>Like</button>
-              <label>{post.Likes.length}</label>
+              <div className="username">{post.username}</div>
+              <div className="buttons">
+                <ThumbUpAltIcon
+                  onClick={() => {
+                    likeAPost(post.id);
+                  }}
+                  className={
+                    likedPosts.includes(post.id) ? "unlikeBttn" : "likeBttn"
+                  }
+                />
+
+                <label> {post.Likes.length}</label>
+              </div>
             </div>
           </div>
         );
