@@ -54,17 +54,21 @@ function App() {
       <AuthContext.Provider value={{ authState, setAuthState }}>
         <Router>
           <div className="navbar">
-            <Link to="/createpost">Create A Post</Link>
-            <Link to="/">Home Page</Link>
             {!authState.status ? (
               <>
                 <Link to="/Login">Login</Link>
                 <Link to="/registration">Registration</Link>
               </>
             ) : (
-              <button onClick={logout}>Logout</button>
+              <>
+                <Link to="/">Home Page</Link>
+                <Link to="/createpost">Create A Post</Link>
+              </>
             )}
-            <h1>{authState.username}</h1>
+            <div className="loggedInContainer">
+              <h1>{authState.username}</h1>
+              {authState.status && <button onClick={logout}>Logout</button>}
+            </div>
           </div>
           <Routes>
             <Route path="/" element={<Home />} />

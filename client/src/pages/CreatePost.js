@@ -1,16 +1,25 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../helpers/AuthContext";
 
 function CreatePost() {
   let navigate = useNavigate();
+  const { authState } = useContext(AuthContext);
   const initialValues = {
     title: "",
     postText: "",
     username: "",
   };
+
+  useEffect(() => {
+    //if not logged in, user can't go to create a post page. Will automatically go to login page everytime
+    if (!authState.status) {
+      navigate("/login");
+    }
+  }, []);
 
   const validationSchema = Yup.object().shape({
     title: Yup.string().required("You must input a Title"),
