@@ -15,7 +15,7 @@ function CreatePost() {
 
   useEffect(() => {
     //if not logged in, user can't go to create a post page. Will automatically go to login page everytime
-    if (!authState.status) {
+    if (!localStorage.getItem("accessToken")) {
       navigate("/login");
     }
   }, []);

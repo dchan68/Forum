@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { AuthContext } from "../helpers/AuthContext";
 import ThumbUpAltIcon from "@mui/icons-material/ThumbUpAlt";
 
@@ -13,7 +13,7 @@ function Home() {
 
   useEffect(() => {
     //will not see all the posts if user is not logged in. Will direct user to login page each time
-    if (!authState.status) {
+    if (!localStorage.getItem("accessToken")) {
       navigate("/login");
     } else {
       axios
@@ -85,7 +85,9 @@ function Home() {
               {post.postText}
             </div>
             <div className="footer">
-              <div className="username">{post.username}</div>
+              <div className="username">
+                <Link to={`/profile/${post.UserId}`}>{post.username}</Link>
+              </div>
               <div className="buttons">
                 <ThumbUpAltIcon
                   onClick={() => {
