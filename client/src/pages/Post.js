@@ -87,6 +87,7 @@ function Post() {
           headers: { accessToken: localStorage.getItem("accessToken") },
         },
       );
+      setPostObject({ ...postObject, title: newTitle });
     } else {
       let newPostText = prompt("Enter New Text:");
       axios.put(
@@ -99,6 +100,7 @@ function Post() {
           headers: { accessToken: localStorage.getItem("accessToken") },
         },
       );
+      setPostObject({ ...postObject, postText: newPostText });
     }
   };
 
