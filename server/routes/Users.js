@@ -46,4 +46,36 @@ router.get("/basicinfo/:id", async (req, res) => {
   res.json(basicInfo);
 });
 
+router.put("/changepassword", validateToken, async (req, res) => {
+  try {
+    const { oldPassword, newPassword } = req.body;
+
+    const user = await Users.findOne({
+      where: { username: req.user.username },
+    });
+
+    if (!user) {
+      return res.status(404).json({ error: "User not found" });
+    }
+
+    const match = await bcrypt.compare(oldPassword, user.password);
+
+    if (!match) {
+      return res.status(400).json({ error: "Wrong Password Entered" });
+    }
+
+    const hash = await bcrypt.hash(newPassword, 10);
+
+    await Users.update(
+      { password: hash },
+      { where: { username: req.user.username } },
+    );
+
+    return res.json({ message: "SUCCESS" });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
 module.exports = router;

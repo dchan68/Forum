@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { AuthContext } from "../helpers/AuthContext";
 import axios from "axios";
 
 function Profile() {
   let { id } = useParams();
   const [username, setUsername] = useState("");
   const [listOfPosts, setListOfPosts] = useState([]);
+  const { authState } = useContext(AuthContext);
   let navigate = useNavigate();
 
   useEffect(() => {
@@ -22,6 +24,11 @@ function Profile() {
     <div className="profilePageCOntainer">
       <div className="basicInfo">
         <h1>Username: {username}</h1>
+        {authState.username === username && (
+          <button onClick={() => navigate("/changepassword")}>
+            Change My Password
+          </button>
+        )}
       </div>
       <div className="listOfPosts">
         {listOfPosts.map((post) => {
