@@ -19,7 +19,7 @@ router.get("/byuserId/:id", async (req, res) => {
   const id = req.params.id;
   const listOfPosts = await Posts.findAll({
     where: { UserId: id },
-    include: [Likes],
+    include: [Likes], //joining the likes tables to Posts
   });
   res.json(listOfPosts);
 });
