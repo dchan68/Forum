@@ -47,6 +47,7 @@ function Home() {
           listOfPosts.map((post) => {
             if (post.id === postId) {
               if (response.data.liked) {
+                //adding [...post.Likes, 0] to just change the likes array to force a re-render to account for new like
                 return { ...post, Likes: [...post.Likes, 0] };
               } else {
                 const likesArray = post.Likes;
