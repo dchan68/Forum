@@ -51,7 +51,7 @@ function Home() {
                 return { ...post, Likes: [...post.Likes, 0] };
               } else {
                 const likesArray = post.Likes;
-                likesArray.pop(); //remove one element from array
+                likesArray.pop(); //remove last element (the liked post from this specific user) from array
                 return { ...post, Likes: likesArray };
               }
             } else {
