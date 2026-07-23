@@ -26,7 +26,7 @@ router.get("/byuserId/:id", async (req, res) => {
 
 router.post("/", validateToken, async (req, res) => {
   const post = req.body;
-  post.username = req.user.username;
+  post.username = req.user.username; //req.user is coming from the AuthMiddleware.js
   post.UserId = req.user.id;
   await Posts.create(post);
   res.json(post);
